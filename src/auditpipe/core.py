@@ -166,27 +166,7 @@ def freeze_verify(cfg: Config) -> list[Finding]:
 # report
 # --------------------------------------------------------------------------- #
 def report(cfg: Config) -> str:
-    results = run_checks(cfg)
-    fr = freshness(cfg)
-    fz = freeze_verify(cfg)
-    rows = []
-    for r in results:
-        rows.append(f"| {r.name} | {'PASS' if r.ok else 'FAIL'} | {len(r.findings)} |")
-    rows.append(f"| freshness | {'PASS' if not fr else 'FAIL'} | {len(fr)} |")
-    rows.append(f"| freeze | {'PASS' if not fz else 'FAIL'} | {len(fz)} |")
-    lines = [
-        "# Audit report",
-        "",
-        "| item | status | findings |",
-        "|---|---|---|",
-        *rows,
-        "",
-        "## Details",
-        "",
-        render(results) or "(no findings)",
-        "",
-    ]
-    cfg.reports_dir.mkdir(parents=True, exist_ok=True)
-    out = cfg.reports_dir / "REPORT.md"
-    out.write_text("\n".join(lines), encoding="utf-8")
-    return str(out)
+    """Backwards-compatible entry point; the real writer lives in report.py."""
+    from . import report as _r
+
+    return _r.write_report(cfg)["dir"]

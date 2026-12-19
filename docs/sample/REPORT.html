@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit Passport — mini_vault — PASS</title>
+<style>
+:root{
+ --ink:#1a2740; --paper:#f5f2e9; --panel:#fffdf8; --muted:#6b6f7a; --rule:#d9d2bf;
+ --accent:#1f4e8c; --ok:#2a7a5a; --bad:#b3372b;
+ --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Cascadia Mono", monospace;
+ --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+ --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti SC", "SimSun", serif;
+}
+@media (prefers-color-scheme: dark){
+ :root{--ink:#dde5f2; --paper:#0d1524; --panel:#131d31; --muted:#8a94a8; --rule:#24324d;
+       --accent:#7aa9ef; --ok:#5fd0a0; --bad:#ff8574;}
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.5; font-size:15px}
+.sheet{max-width:1000px; margin:0 auto; padding:36px 42px 56px;
+ background:linear-gradient(var(--rule) 1px, transparent 1px) 0 0/100% 32px,
+            linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0/32px 100%;
+ background-blend-mode: multiply}
+.sheet>*{background:var(--panel); padding-left:14px; padding-right:14px}
+.masthead{display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--rule); padding-top:6px; padding-bottom:10px}
+.brand{font-family:var(--mono); font-size:14px; letter-spacing:.06em}
+.brand b{font-weight:700}
+.brand .mark{display:inline-block; width:10px; height:10px; border:2px solid var(--accent); margin-right:8px; vertical-align:-1px}
+.meta{font-family:var(--mono); font-size:12px; color:var(--muted)}
+.hero{display:flex; gap:28px; align-items:flex-start; padding:30px 14px 16px}
+.hero-main{flex:1}
+.status{font-family:var(--serif); font-size:clamp(44px,7vw,72px); line-height:1.0; margin:0; letter-spacing:.01em}
+.status.fail{color:var(--bad)}
+.oneline{font-size:17px; margin:12px 0 16px; max-width:640px}
+.counts{display:flex; gap:26px; flex-wrap:wrap}
+.counts div{min-width:84px}
+.counts b{display:block; font-family:var(--mono); font-size:26px; line-height:1.1}
+.counts span{font-size:10px; text-transform:uppercase; letter-spacing:.14em; color:var(--muted)}
+.ident{text-align:right; min-width:150px}
+.ident svg{width:120px; height:120px; border:1px solid var(--rule); background:var(--panel); border-radius:4px; color:var(--accent)}
+.ident .sha{font-family:var(--mono); font-size:10px; color:var(--muted); margin-top:5px; word-break:break-all}
+.zh{border:1px solid var(--rule); border-left:4px solid var(--accent); margin-top:6px; padding:10px 16px; font-size:14px}
+.zh h2{font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:var(--muted); margin:0 0 5px}
+.zh ul{margin:0; padding-left:18px}
+h2.sec{font-family:var(--serif); font-size:22px; margin:30px 0 10px; padding-bottom:5px; border-bottom:1px solid var(--rule)}
+.tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px}
+.tile{border:1px solid var(--rule); background:var(--panel); padding:9px 12px; border-radius:3px}
+.tile .row{display:flex; justify-content:space-between; align-items:center}
+.tile .nm{font-family:var(--mono); font-size:12px}
+.tile .ok{color:var(--ok); font-weight:700; font-size:12px}
+.tile .bad{color:var(--bad); font-weight:700; font-size:12px}
+.tile p{font-size:11.5px; color:var(--muted); margin:5px 0 0}
+table{width:100%; border-collapse:collapse; font-size:13px}
+th{text-align:left; font-size:10px; text-transform:uppercase; letter-spacing:.12em; color:var(--muted); border-bottom:1px solid var(--rule); padding:6px 8px}
+td{padding:7px 8px; border-bottom:1px solid var(--rule); vertical-align:top}
+code{font-family:var(--mono); font-size:12px}
+.passes{display:flex; gap:10px; flex-wrap:wrap}
+.pass{border:1px solid var(--rule); padding:8px 12px; border-radius:3px; font-family:var(--mono); font-size:12px; background:var(--panel)}
+.pass b{display:block; font-size:11px; text-transform:uppercase; letter-spacing:.12em; color:var(--muted)}
+.badge{display:inline-block; font-size:11px; padding:2px 9px; border:1px solid var(--ok); color:var(--ok); border-radius:99px; font-family:var(--mono)}
+.badge.bad{border-color:var(--bad); color:var(--bad)}
+pre{background:var(--panel); border:1px solid var(--rule); padding:12px 14px; overflow:auto; font-family:var(--mono); font-size:12px; border-radius:3px}
+.finding{border-left:4px solid var(--bad); background:var(--panel); padding:10px 14px; margin:8px 0}
+.finding .ck{font-family:var(--mono); font-size:12px; color:var(--bad)}
+.limits ul{margin:0; padding-left:18px; font-size:13px}
+.limits li{margin:4px 0}
+footer{margin-top:36px; border-top:1px solid var(--rule); padding-top:10px; font-family:var(--mono); font-size:11px; color:var(--muted)}
+a{color:var(--accent)}
+@media print{
+ :root{--ink:#000; --paper:#fff; --panel:#fff; --muted:#555; --rule:#bbb; --accent:#000; --ok:#065; --bad:#900}
+ body{font-size:11px}
+ .sheet{background:none; padding:0}
+ .sheet>*{padding-left:0; padding-right:0}
+ h2.sec{page-break-after:avoid}
+ .tile,tr,.finding,pre,.pass{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+<header class="masthead">
+  <div class="brand"><span class="mark"></span><b>auditpipe</b> · paper-consistency audit</div>
+  <div class="meta">luban-master 0.1.0</div>
+</header>
+
+<section class="hero">
+  <div class="hero-main">
+    <p class="status">AUDITED</p>
+    <p class="oneline">All 11 checks passed on 3 artifacts; 3 cold starts byte-identical; freeze match.</p>
+    <div class="counts">
+      <div><b>11/11</b><span>checks pass</span></div>
+      <div><b>3</b><span>artifacts</span></div>
+      <div><b>3×</b><span>cold starts</span></div>
+      <div><b>match</b><span>freeze</span></div>
+    </div>
+  </div>
+  <div class="ident"><svg viewBox="0 0 72 72" role="img" aria-label="report fingerprint" fill="currentColor"><rect x="16" y="0" width="7" height="7" rx="1.2"/><rect x="48" y="0" width="7" height="7" rx="1.2"/><rect x="24" y="8" width="7" height="7" rx="1.2"/><rect x="40" y="8" width="7" height="7" rx="1.2"/><rect x="24" y="16" width="7" height="7" rx="1.2"/><rect x="40" y="16" width="7" height="7" rx="1.2"/><rect x="16" y="24" width="7" height="7" rx="1.2"/><rect x="48" y="24" width="7" height="7" rx="1.2"/><rect x="0" y="32" width="7" height="7" rx="1.2"/><rect x="64" y="32" width="7" height="7" rx="1.2"/><rect x="8" y="32" width="7" height="7" rx="1.2"/><rect x="56" y="32" width="7" height="7" rx="1.2"/><rect x="0" y="40" width="7" height="7" rx="1.2"/><rect x="64" y="40" width="7" height="7" rx="1.2"/><rect x="8" y="40" width="7" height="7" rx="1.2"/><rect x="56" y="40" width="7" height="7" rx="1.2"/><rect x="32" y="48" width="7" height="7" rx="1.2"/><rect x="0" y="64" width="7" height="7" rx="1.2"/><rect x="64" y="64" width="7" height="7" rx="1.2"/></svg><div class="sha">report sha256<br>287b69f8cf47504d5c850133712ed6c3a2db149f31508e854b7186a2e6728920</div></div>
+</section>
+
+<div class="zh"><h2>中文摘要</h2><ul><li>11 条检查全部通过：9 条内容检查 + freshness + freeze；3 个产物。</li><li>3 次冷启动产物逐字节一致；冻结记录与磁盘一致。</li><li>数字是否真的来自一次运行，由配套审计 <code>devil-babata</code> 负责（本凭证不覆盖）。</li></ul></div>
+
+<h2 class="sec">Checks</h2>
+<div class="tiles"><div class='tile'><div class='row'><span class='nm'>links</span><span class='ok'>✓ PASS</span></div><p>every wikilink and relative markdown link resolves inside the vault</p></div><div class='tile'><div class='row'><span class='nm'>numbers</span><span class='ok'>✓ PASS</span></div><p>every three-decimal number is in the locked-numbers table or the ledger</p></div><div class='tile'><div class='row'><span class='nm'>stale</span><span class='ok'>✓ PASS</span></div><p>a superseded value appears only on a line carrying a history marker</p></div><div class='tile'><div class='row'><span class='nm'>parity</span><span class='ok'>✓ PASS</span></div><p>two language versions carry the same numbers in every section</p></div><div class='tile'><div class='row'><span class='nm'>numbering</span><span class='ok'>✓ PASS</span></div><p>headings and captions are sequential and unique</p></div><div class='tile'><div class='row'><span class='nm'>provenance</span><span class='ok'>✓ PASS</span></div><p>each declared source exists and is referenced</p></div><div class='tile'><div class='row'><span class='nm'>typography</span><span class='ok'>✓ PASS</span></div><p>no double separators, no CJK spaces, no ASCII punctuation next to CJK</p></div><div class='tile'><div class='row'><span class='nm'>declarations</span><span class='ok'>✓ PASS</span></div><p>counts the paper states about itself match reality</p></div><div class='tile'><div class='row'><span class='nm'>empties</span><span class='ok'>✓ PASS</span></div><p>no section is empty or a stub</p></div><div class='tile'><div class='row'><span class='nm'>freshness</span><span class='ok'>✓ PASS</span></div><p>the shipped artifacts are still the ones the stability run certified</p></div><div class='tile'><div class='row'><span class='nm'>freeze</span><span class='ok'>✓ PASS</span></div><p>the deliverables still match the freeze record</p></div></div>
+
+<h2 class="sec">Artifacts → digests</h2>
+<table>
+<thead><tr><th>artifact</th><th>sha256</th><th>freeze</th></tr></thead>
+<tbody><tr><td class='mono'>build/paper_en.md</td><td class='mono'><code>f31dad9bf0ddafef</code></td><td><span class='badge'>match</span></td></tr><tr><td class='mono'>build/paper_cn.md</td><td class='mono'><code>4f9726d2a6a1fe72</code></td><td><span class='badge'>match</span></td></tr><tr><td class='mono'>build/figures/fig1.png</td><td class='mono'><code>95aef2a526d6b046</code></td><td><span class='badge'>match</span></td></tr></tbody>
+</table>
+
+<h2 class="sec">Three cold starts</h2>
+<div class="passes"><div class='pass'><b>pass 1</b>0.8s</div><div class='pass'><b>pass 2</b>0.8s</div><div class='pass'><b>pass 3</b>0.8s</div></div>
+<p style="font-size:13px;margin-top:8px"><span class='badge'>3 passes · byte-identical</span> &nbsp; <span class="badge">freeze: frozen</span> &nbsp; <span style="font-family:var(--mono);font-size:12px;color:var(--muted)">note: v0.1 sample</span></p>
+
+<h2 class="sec">Verify it yourself</h2>
+<pre>auditpipe check            # 11 checks
+auditpipe coldstart        # rebuild from sources, then check again
+auditpipe stability        # 3 cold starts, byte-identical?
+auditpipe freeze --verify  # deliverables vs freeze record</pre>
+
+
+
+<h2 class="sec">What this does not establish</h2>
+<div class="limits"><ul>
+<li>it checks the document against itself — <b>not</b> whether the numbers came from a real run (that is the job of <a href="https://github.com/&lt;org&gt;/devil-babata">devil-babata</a>).</li>
+<li><b>tamper-evident, not tamper-proof.</b></li>
+<li>it never re-derives a statistic.</li>
+<li>it cannot replace pre-registration.</li>
+</ul></div>
+
+<footer>Generated by auditpipe 0.1.0 on 2026-12-19T15:24:11Z · config: audit.toml · report sha256 287b69f8cf47504d</footer>
+</main>
+</body>
+</html>

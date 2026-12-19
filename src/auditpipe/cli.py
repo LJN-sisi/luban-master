@@ -26,7 +26,8 @@ def main(argv: list[str] | None = None) -> int:
     fz = sub.add_parser("freeze", help="record the deliverable hashes")
     fz.add_argument("--verify", action="store_true", help="verify against the freeze record")
     fz.add_argument("--note", default="", help="free-form note stored with the record")
-    sub.add_parser("report", help="write reports/REPORT.md")
+    rp = sub.add_parser("report", help="write the Audit Passport (REPORT.html, REPORT.md, report.json)")
+    rp.add_argument("--out", default=None, help="output directory (default: reports/)")
     sub.add_parser("drill", help="break a copy on purpose and assert that a check catches it")
 
     args = ap.parse_args(argv)
@@ -67,9 +68,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "report":
-        path = core.report(cfg)
-        print("wrote", path)
-        return 0
+        from . import report as _rep
+        out = _rep.write_report(cfg, args.out)
+        print("%s | report sha256 %s" % (out["verdict"].upper(), out["sha"][:16]))
+        print("wrote", out["dir"], "(REPORT.html, REPORT.md, report.json)")
+        return 0 if out["verdict"] == "pass" else 1
 
     if args.cmd == "drill":
         res = drill.run(cfg)

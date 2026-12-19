@@ -36,7 +36,7 @@ auditpipe stability                   # 3 cold starts, byte-identical?
 auditpipe freshness                   # still the same artifacts?
 auditpipe freeze --note "v0.1"        # record deliverable hashes
 auditpipe freeze --verify
-auditpipe report                      # -> reports/REPORT.md
+auditpipe report                      # -> reports/REPORT.html (+ .md, report.json)
 auditpipe drill                       # 9 / 9 checks fire when provoked
 ```
 
@@ -79,6 +79,19 @@ drills caught: 9 / 9
 **Was the number produced by a real run?** That is a different question, checked by
 [`devil-babata`](https://github.com/<org>/devil-babata) — recorded runs, claim→run
 binding, measurement-definition fingerprints, sample conservation.
+
+## What you get: the Audit Passport
+
+`auditpipe report [--out DIR]` writes three files to `reports/` (or `--out DIR`):
+
+| file | for | content |
+|---|---|---|
+| `REPORT.html` | the reader | a single-file **Audit Passport**: verdict, 中文摘要, all 11 checks, artifact digests, the three cold starts, freeze state, verify-it-yourself commands, and what the audit does *not* establish |
+| `REPORT.md` | terminal / GitHub | the same content as plain Markdown |
+| `report.json` | machines | `schema: audit-report/1` — verdict, checks, artifacts, stability, freeze, findings, `report_sha256` |
+
+Open [`docs/sample/REPORT.html`](docs/sample/REPORT.html) to see one (generated from `examples/mini_vault`).
+The report's own sha256 is computed over the canonical JSON without `generated`, so the same project state always yields the same fingerprint.
 
 ## Adapting it to your paper
 
@@ -123,12 +136,14 @@ src/auditpipe/
   config.py     audit.toml loader (all paths come from here)
   util.py       small helpers (regexes, hashes, section splitter)
   checks.py     the nine checks; CHECKS is the registry
-  core.py       coldstart / stability / freshness / freeze / report
+  core.py       coldstart / stability / freshness / freeze
+  report.py     collect() -> report.json / REPORT.md / REPORT.html
+  html_report.py  the Audit Passport HTML (inline CSS, SVG, no assets)
   drill.py      mutations + expected failing check
   cli.py        the `auditpipe` command
 examples/mini_vault/   runnable two-language example
-tests/          end-to-end tests (stdlib unittest)
-docs/           design notes (Chinese)
+tests/         9 end-to-end tests (stdlib unittest)
+docs/           design notes (Chinese), report guide, sample passport
 ```
 
 ## License

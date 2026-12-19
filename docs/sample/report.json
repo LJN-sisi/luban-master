@@ -1,0 +1,144 @@
+{
+ "artifacts": [
+  {
+   "frozen": "match",
+   "path": "build/paper_en.md",
+   "sha256": "f31dad9bf0ddafefb96a47efe20ada225c8a2461741323efe4026e6e3ab25525"
+  },
+  {
+   "frozen": "match",
+   "path": "build/paper_cn.md",
+   "sha256": "4f9726d2a6a1fe723d4e49fb5ee4d5752344d5aab0cf9cbca292a5a019cabb4c"
+  },
+  {
+   "frozen": "match",
+   "path": "build/figures/fig1.png",
+   "sha256": "95aef2a526d6b0467721c65a86ae74716264fa5cd15979fb8a6c8511dc884510"
+  }
+ ],
+ "checks": [
+  {
+   "findings": 0,
+   "name": "links",
+   "ok": true,
+   "rule": "every wikilink and relative markdown link resolves inside the vault"
+  },
+  {
+   "findings": 0,
+   "name": "numbers",
+   "ok": true,
+   "rule": "every three-decimal number is in the locked-numbers table or the ledger"
+  },
+  {
+   "findings": 0,
+   "name": "stale",
+   "ok": true,
+   "rule": "a superseded value appears only on a line carrying a history marker"
+  },
+  {
+   "findings": 0,
+   "name": "parity",
+   "ok": true,
+   "rule": "two language versions carry the same numbers in every section"
+  },
+  {
+   "findings": 0,
+   "name": "numbering",
+   "ok": true,
+   "rule": "headings and captions are sequential and unique"
+  },
+  {
+   "findings": 0,
+   "name": "provenance",
+   "ok": true,
+   "rule": "each declared source exists and is referenced"
+  },
+  {
+   "findings": 0,
+   "name": "typography",
+   "ok": true,
+   "rule": "no double separators, no CJK spaces, no ASCII punctuation next to CJK"
+  },
+  {
+   "findings": 0,
+   "name": "declarations",
+   "ok": true,
+   "rule": "counts the paper states about itself match reality"
+  },
+  {
+   "findings": 0,
+   "name": "empties",
+   "ok": true,
+   "rule": "no section is empty or a stub"
+  },
+  {
+   "findings": 0,
+   "name": "freshness",
+   "ok": true,
+   "rule": "the shipped artifacts are still the ones the stability run certified"
+  },
+  {
+   "findings": 0,
+   "name": "freeze",
+   "ok": true,
+   "rule": "the deliverables still match the freeze record"
+  }
+ ],
+ "findings": [],
+ "freeze": {
+  "files": {
+   "build/figures/fig1.png": "95aef2a526d6b0467721c65a86ae74716264fa5cd15979fb8a6c8511dc884510",
+   "build/paper_cn.md": "4f9726d2a6a1fe723d4e49fb5ee4d5752344d5aab0cf9cbca292a5a019cabb4c",
+   "build/paper_en.md": "f31dad9bf0ddafefb96a47efe20ada225c8a2461741323efe4026e6e3ab25525"
+  },
+  "note": "v0.1 sample",
+  "present": true
+ },
+ "generated": "2026-12-19T15:24:11Z",
+ "papers": [
+  {
+   "lines": 20,
+   "path": "build/paper_en.md",
+   "sha256": "f31dad9bf0ddafefb96a47efe20ada225c8a2461741323efe4026e6e3ab25525"
+  },
+  {
+   "lines": 20,
+   "path": "build/paper_cn.md",
+   "sha256": "4f9726d2a6a1fe723d4e49fb5ee4d5752344d5aab0cf9cbca292a5a019cabb4c"
+  }
+ ],
+ "project": "mini_vault",
+ "report_sha256": "287b69f8cf47504d5c850133712ed6c3a2db149f31508e854b7186a2e6728920",
+ "schema": "audit-report/1",
+ "stability": {
+  "clean": true,
+  "hashes": {
+   "build/figures/fig1.png": "95aef2a526d6b0467721c65a86ae74716264fa5cd15979fb8a6c8511dc884510",
+   "build/paper_cn.md": "4f9726d2a6a1fe723d4e49fb5ee4d5752344d5aab0cf9cbca292a5a019cabb4c",
+   "build/paper_en.md": "f31dad9bf0ddafefb96a47efe20ada225c8a2461741323efe4026e6e3ab25525"
+  },
+  "identical": true,
+  "passes": 3,
+  "seconds": [
+   0.85,
+   0.77,
+   0.81
+  ]
+ },
+ "summary": {
+  "artifacts": 3,
+  "checks": 11,
+  "failed": 0,
+  "freeze": "match",
+  "papers": 2,
+  "passed": 11,
+  "stability_identical": true,
+  "stability_passes": 3
+ },
+ "tool": {
+  "name": "auditpipe",
+  "repo": "luban-master",
+  "version": "0.1.0"
+ },
+ "verdict": "pass"
+}
