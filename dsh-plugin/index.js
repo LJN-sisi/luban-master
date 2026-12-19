@@ -12,7 +12,8 @@
  */
 import { execFile } from 'node:child_process'
 import { existsSync } from 'node:fs'
-import { access, readFile } from 'node:fs/promises'
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises'
+import { homedir } from 'node:os'
 import path from 'node:path'
 import { promisify } from 'node:util'
 
@@ -202,7 +203,7 @@ async function doReport(settings, args) {
   }
   const sha = data?.report_sha256 ?? parsed.report_sha256
   const dir = parsed.dir ?? null
-  if (dir) lastReportDir = dir
+  if (dir) await rememberReport(dir, stringArg(args, 'config') || settings.config)
   const files = dir
     ? (await Promise.all(['REPORT.html', 'REPORT.md', 'report.json'].map(async (f) => (await exists(path.join(dir, f))) ? f : null))).filter(Boolean)
     : []
@@ -273,6 +274,34 @@ function withTheme(html, theme) {
 
 const NO_REPORT = '还没有生成过审计凭证：在上方填入 audit.toml 路径，或先在对话里运行 auditpipe_report。'
 
+const POINTER_FILE = path.join(homedir(), '.dsh', 'audit-passport', 'auditpipe-dsh.json')
+
+/** Remember which report the sidebar should show, also across process restarts. */
+async function rememberReport(dir, config) {
+  lastReportDir = dir
+  try {
+    await mkdir(path.dirname(POINTER_FILE), { recursive: true })
+    await writeFile(POINTER_FILE, JSON.stringify({ dir, config, at: new Date().toISOString() }), 'utf8')
+  } catch {
+    // Remembering is best-effort; the in-memory path still works.
+  }
+}
+
+/** The most recent report directory known in memory or from the pointer file. */
+async function lastKnownDir() {
+  if (lastReportDir !== '') return lastReportDir
+  try {
+    const data = JSON.parse(await readFile(POINTER_FILE, 'utf8'))
+    if (data && typeof data.dir === 'string' && existsSync(path.join(data.dir, 'REPORT.html'))) {
+      lastReportDir = data.dir
+      return data.dir
+    }
+  } catch {
+    // No pointer file yet.
+  }
+  return ''
+}
+
 async function handlePassport(settings, req, res) {
   let url
   try {
@@ -295,17 +324,19 @@ async function handlePassport(settings, req, res) {
       })
       return
     }
-  } else if (lastReportDir !== '') {
-    dir = lastReportDir
-  } else if (settings.config !== '') {
-    try {
-      const out = await doReport(settings, {})
-      dir = out.dir ?? ''
-    } catch (err) {
-      sendJson(res, 409, { error: err instanceof Error ? err.message : String(err) })
-      return
-    }
   } else {
+    dir = await lastKnownDir()
+    if (dir === '' && settings.config !== '') {
+      try {
+        const out = await doReport(settings, {})
+        dir = out.dir ?? ''
+      } catch (err) {
+        sendJson(res, 409, { error: err instanceof Error ? err.message : String(err) })
+        return
+      }
+    }
+  }
+  if (dir === '') {
     sendJson(res, 409, { error: 'no-report', hint: NO_REPORT })
     return
   }
