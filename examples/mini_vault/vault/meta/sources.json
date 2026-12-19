@@ -1,0 +1,10 @@
+{
+ "fig1": {
+  "data": "vault/data/results.csv",
+  "script": "vault/build.py"
+ },
+ "table1": {
+  "data": "vault/data/results.csv",
+  "script": "vault/build.py"
+ }
+}

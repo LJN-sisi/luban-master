@@ -1,0 +1,22 @@
+[project]
+name = "mini-paper"
+
+[paths]
+vault = "vault"
+build = "build"
+papers = ["build/paper_en.md", "build/paper_cn.md"]
+locks = "vault/meta/locked_numbers.md"
+ledger = "vault/meta/ledger.json"
+sources = "vault/meta/sources.json"
+declarations = "vault/meta/declarations.json"
+
+[build]
+script = "vault/build.py"
+
+[stability]
+artifacts = ["build/paper_en.md", "build/paper_cn.md", "build/figures/fig1.png"]
+
+[state]
+stability = "state/stability.json"
+freeze = "state/freeze.json"
+reports = "reports"
