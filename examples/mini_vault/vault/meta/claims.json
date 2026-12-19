@@ -1,0 +1,40 @@
+{
+ "claims": [
+  {
+   "id": "slope",
+   "value": "0.042",
+   "kind": "derived",
+   "run": "r_auc",
+   "output": "runs/r_auc/out.json",
+   "json_path": "slope",
+   "spec_hash": "d8a2f52da4dba16f873be436f6eb5c175ded364b51deaf13d2630a6c2f81dee4"
+  },
+  {
+   "id": "intercept",
+   "value": "0.931",
+   "kind": "derived",
+   "run": "r_auc",
+   "output": "runs/r_auc/out.json",
+   "json_path": "intercept",
+   "spec_hash": "d8a2f52da4dba16f873be436f6eb5c175ded364b51deaf13d2630a6c2f81dee4"
+  },
+  {
+   "id": "auc_at_020",
+   "value": "0.939",
+   "kind": "derived",
+   "run": "r_auc",
+   "output": "runs/r_auc/out.json",
+   "json_path": "auc_at_020",
+   "spec_hash": "d8a2f52da4dba16f873be436f6eb5c175ded364b51deaf13d2630a6c2f81dee4"
+  },
+  {
+   "id": "auc_at_040",
+   "value": "0.948",
+   "kind": "derived",
+   "run": "r_auc",
+   "output": "runs/r_auc/out.json",
+   "json_path": "auc_at_040",
+   "spec_hash": "d8a2f52da4dba16f873be436f6eb5c175ded364b51deaf13d2630a6c2f81dee4"
+  }
+ ]
+}

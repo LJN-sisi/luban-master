@@ -1,0 +1,6 @@
+{
+ "judge": "rule-v1",
+ "anchor": "prompt_end",
+ "seed": 0,
+ "note": "fingerprint of the measurement definition; any change makes a new number"
+}

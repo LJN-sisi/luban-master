@@ -1,0 +1,11 @@
+{
+ "auc_at_020": 0.939,
+ "auc_at_040": 0.948,
+ "intercept": 0.931,
+ "n_excluded": {
+  "truncated": 4
+ },
+ "n_total": 40,
+ "n_used": 36,
+ "slope": 0.042
+}

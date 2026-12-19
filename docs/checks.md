@@ -81,3 +81,73 @@ def check_claim_chain(cfg):
 | `freshness` | 产物与稳定态记录一致 | 有产物变了或没有记录 |
 | `freeze --verify` | 与冻结记录 0 处不一致 | 有变化 |
 | `drill` | 全部 9 个演练都被抓到 | 有检查没响 |
+
+---
+
+## 六、Layer 1：源头真实性（五条检查）
+
+> 这一层回答的是「这个数是不是一次真跑出来的」，与 Layer 2 的自洽性正交。
+
+### 6.1 数据模型
+
+```
+runs/
+  index.jsonl                # 追加型哈希链，每条：{seq, run, manifest_sha256, prev}
+  HEAD                       # 最后一条记录的哈希（外部锚就锚它）
+  <run_id>/
+    manifest.json            # 见下
+    out.json                 # 输出（示例里是拟合结果）
+vault/meta/claims.json       # 数字 → 运行 的绑定
+```
+
+`manifest.json` 字段：
+
+| 字段 | 含义 |
+|---|---|
+| `run_id` | 运行标识 |
+| `ts` | UTC 时间 |
+| `argv` | 实际命令行 |
+| `spec` / `spec_hash` | **测量定义**（判官、锚点、种子、题集…）及其指纹 |
+| `inputs` | 输入文件 + sha256 |
+| `outputs` | 输出文件 + sha256 |
+| `counts` | `{total, used, excluded: {原因: 数量}}` |
+| `status` / `exit_code` | 是否成功 |
+
+`claims.json` 每条：
+
+```json
+{"id":"slope","value":"0.042","kind":"derived","run":"r_auc",
+ "output":"runs/r_auc/out.json","json_path":"slope","spec_hash":"…"}
+```
+
+### 6.2 五条规则
+
+| 名称 | 规则 | 抓什么 |
+|---|---|---|
+| `evidence` | 索引链完整（`prev` 相接、`HEAD` 对得上、manifest 未被改）；每个 claim 的 run 存在且 `status=success`；其 output 文件存在且哈希 == manifest 里记的 | 没有 run 的数、跑完又改的输出 |
+| `recompute` | claim 的值 == 从 output 里按 `json_path` 抽出的值（容差 5e-4） | 跑完之后数字被改 |
+| `spec` | claim 的 `spec_hash` == 它指向的 run 的 `spec_hash` | 同名不同尺（换了判官/锚点/种子） |
+| `conservation` | 每个 run：`total == used + Σ(excluded)` | 静默丢失败样本、选择性报告 |
+| `kinds` | kind ∈ {measured, derived, assumed}；`assumed` 的值不得出现在论文里 | 没跑就填、幻觉补数 |
+
+### 6.3 怎么记录一次运行
+
+```python
+from auditpipe.evidence import record_run, spec_hash
+
+# ... 你的分析写出 runs/r_auc/out.json ...
+record_run(".", "r_auc", spec={"judge": "rule-v1", "seed": 0},
+           inputs=["vault/data/results.csv"],
+           outputs=["runs/r_auc/out.json"],
+           counts={"total": 40, "used": 36, "excluded": {"truncated": 4}})
+```
+
+`record_run` 是唯一写入者：**算哈希、写 manifest、追加索引、移动 HEAD**。
+如果你不用它、自己拼 manifest 也行（示例 `analyze.py` 就是这么写的），但必须保证
+`manifest_sha256` 是对**规范化 JSON**（`sort_keys=True, separators=(",",":")`）求的哈希。
+
+### 6.4 边界
+
+这一层是 **tamper-evident**（改了看得出来），不是 **tamper-proof**（改不了）。
+能重写整个目录的人也能把链重算一遍。要更强：把 `runs/HEAD` 提交到远端，
+或用时间戳服务，或把 `runs/` 目录进版本库并推远端。

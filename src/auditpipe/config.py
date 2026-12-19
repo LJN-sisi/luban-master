@@ -19,6 +19,8 @@ class Config:
     ledger: Path | None
     sources: Path | None
     declarations: Path | None
+    runs: Path
+    claims: Path | None
     build_script: Path | None
     artifacts: tuple[Path, ...]
     stability_file: Path
@@ -53,6 +55,8 @@ def load(config_path: str | os.PathLike = "audit.toml") -> Config:
         ledger=_p(root, p.get("ledger")),
         sources=_p(root, p.get("sources")),
         declarations=_p(root, p.get("declarations")),
+        runs=_p(root, p.get("runs", "runs")),
+        claims=_p(root, p.get("claims")),
         build_script=_p(root, data.get("build", {}).get("script")),
         artifacts=tuple(_p(root, v) for v in st.get("artifacts", [])),
         stability_file=_p(root, s.get("stability", "state/stability.json")),
