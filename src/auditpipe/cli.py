@@ -16,7 +16,7 @@ def main(argv: list[str] | None = None) -> int:
         description="Check a paper's claims against its own numbers, tables, figures and builds.",
     )
     ap.add_argument("-c", "--config", default="audit.toml", help="path to audit.toml")
-    ap.add_argument("--version", action="version", version="paper-audit-pipeline 0.1.0")
+    ap.add_argument("--version", action="version", version="luban-master 0.1.0")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("check", help="run the checks against the current build")

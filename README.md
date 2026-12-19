@@ -1,6 +1,6 @@
-# paper-audit-pipeline
+# luban-master
 
-**A small pipeline that checks a paper's claims against its own numbers, tables, figures and builds.**
+**A paper-consistency auditor: a small pipeline that checks a paper's claims against its own numbers, tables, figures and builds.**
 
 Most "reproducibility" tooling checks whether code runs. This one checks whether the *document* still agrees with itself after every edit: every number can be traced to a data file, the two language versions carry the same numbers, the figures still come from the same source, and the build is byte-identical three times in a row.
 
@@ -135,6 +135,8 @@ docs/           design notes (Chinese)
 
 Apache-2.0 — see [`LICENSE`](LICENSE).
 
-## Why the name changed
+## About the name
 
-The working title was "auditpipe"; this repository is called **paper-audit-pipeline** because it is not a generic linter, it is a specific claim: *a paper you can audit*. The package and the CLI keep the short name `auditpipe`.
+The repository is **luban-master** (after 鲁班, the master craftsman): it checks the
+build, and it is not a generic linter but a specific claim — *a paper you can audit*.
+The package and the CLI keep the short name `auditpipe`.
