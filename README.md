@@ -101,7 +101,7 @@ matching skill, `auditpipe-audit`:
 
 ```
 dsh-plugin/
-  package.json  cordis.patch.yml  index.js  icon.svg  locale/{en,zh}.json  README.md
+  package.json  cordis.patch.yml  index.js  client.js  icon.svg  locale/{en,zh}.json  README.md
   skills/auditpipe-audit/SKILL.md
 ```
 
@@ -109,6 +109,10 @@ Install: `dsh plugin --profile <profile> add ./dsh-plugin` (or **Plugins → Add
 directory), then copy `dsh-plugin/skills/auditpipe-audit/` to `~/.dsh/skills/`.
 Configure `config` (path to `audit.toml`) in the plugin settings, or pass `{"config": "..."}` on
 each call. The plugin needs the `auditpipe` CLI installed (`pip install -e .`).
+
+In the Web GUI the bundle also adds a right-sidebar tab, **Audit passport (paper)** (guide page
+entry): it shows `REPORT.html` from the most recent `auditpipe_report`, with a small bar to enter
+the `audit.toml` path and refresh. Light/dark follows the host theme.
 
 ## Adapting it to your paper
 

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - DeepSeek Harness AI plugin under `dsh-plugin/`: bundle `auditpipe-dsh` registering the model tools `auditpipe_check`, `auditpipe_report`, `auditpipe_freshness`, `auditpipe_freeze_verify`, plus the agent skill `auditpipe-audit`.
+- `dsh-plugin`: right-sidebar page tab **Audit passport (paper)** (client.js) that shows `REPORT.html` from `/auditpipe/api/passport`; the palette follows the host theme.
 - `report`: artifacts or papers referenced by absolute path outside the project root no longer fail path computation.
 
 ## v0.1.0 — 2026-12-20
