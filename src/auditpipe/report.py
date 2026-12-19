@@ -40,6 +40,14 @@ def _report_sha(payload: dict) -> str:
     return hashlib.sha256(blob).hexdigest()
 
 
+def _rel(cfg: Config, path) -> str:
+    """A display path: project-relative when possible, absolute for external files."""
+    try:
+        return path.relative_to(cfg.root).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
 def _findings(res) -> list[dict]:
     return [{"check": r.name, "message": f.message, "where": f.where}
             for r in res for f in r.findings if f.level == "error"]
@@ -66,7 +74,7 @@ def collect(cfg: Config) -> dict:
     artifacts = []
     frozen = freeze_rec["files"]
     for a in cfg.artifacts:
-        rel = a.relative_to(cfg.root).as_posix()
+        rel = _rel(cfg, a)
         if a.exists():
             cur = sha256(a)
             state = "not frozen"
@@ -79,7 +87,7 @@ def collect(cfg: Config) -> dict:
     papers = []
     for p in cfg.papers:
         if p.exists():
-            papers.append({"path": p.relative_to(cfg.root).as_posix(),
+            papers.append({"path": _rel(cfg, p),
                            "sha256": sha256(p),
                            "lines": len(read(p).splitlines())})
 

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Auditpipe 论文一致",
+    "description": "论文自洽审计：auditpipe_check 对当前构建跑九条检查（links / numbers / stale / parity / numbering / provenance / typography / declarations / empties）；auditpipe_report 写出审计凭证（REPORT.html / REPORT.md / report.json）；auditpipe_freshness 比对产物与稳定态记录；auditpipe_freeze_verify 比对交付物与冻结记录。在插件配置里填 audit.toml 路径，或每次调用传 config。需先安装 auditpipe CLI（python -m pip install -e luban-master）。"
+  }
+}

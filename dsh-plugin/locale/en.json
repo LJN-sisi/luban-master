@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Auditpipe consistency",
+    "description": "Paper-consistency audit: auditpipe_check runs the nine checks against the current build (links, numbers, stale, parity, numbering, provenance, typography, declarations, empties), auditpipe_report writes the Audit Passport (REPORT.html, REPORT.md, report.json), auditpipe_freshness compares artifacts with the stability record and auditpipe_freeze_verify compares deliverables with the freeze record. Set the path to audit.toml in the plugin config or pass it per call. Requires the auditpipe CLI (python -m pip install -e luban-master)."
+  }
+}

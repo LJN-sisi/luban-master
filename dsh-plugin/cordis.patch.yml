@@ -1,0 +1,5 @@
+# auditpipe-dsh: registers the paper-consistency audit tools (auditpipe_check / _report / _freshness / _freeze_verify).
+- insert:
+    - id: auditpipe-dsh
+      name: auditpipe-dsh
+      config: {}

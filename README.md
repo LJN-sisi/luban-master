@@ -93,6 +93,23 @@ binding, measurement-definition fingerprints, sample conservation.
 Open [`docs/sample/REPORT.html`](docs/sample/REPORT.html) to see one (generated from `examples/mini_vault`).
 The report's own sha256 is computed over the canonical JSON without `generated`, so the same project state always yields the same fingerprint.
 
+## AI plugin (DeepSeek Harness)
+
+`dsh-plugin/` ships a DeepSeek Harness bundle, **auditpipe-dsh**, that registers four model tools —
+`auditpipe_check`, `auditpipe_report`, `auditpipe_freshness`, `auditpipe_freeze_verify` — plus a
+matching skill, `auditpipe-audit`:
+
+```
+dsh-plugin/
+  package.json  cordis.patch.yml  index.js  icon.svg  locale/{en,zh}.json  README.md
+  skills/auditpipe-audit/SKILL.md
+```
+
+Install: `dsh plugin --profile <profile> add ./dsh-plugin` (or **Plugins → Add plugin** → this
+directory), then copy `dsh-plugin/skills/auditpipe-audit/` to `~/.dsh/skills/`.
+Configure `config` (path to `audit.toml`) in the plugin settings, or pass `{"config": "..."}` on
+each call. The plugin needs the `auditpipe` CLI installed (`pip install -e .`).
+
 ## Adapting it to your paper
 
 An *audit project* is just a directory with an `audit.toml`:
