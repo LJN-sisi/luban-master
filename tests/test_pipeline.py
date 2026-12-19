@@ -46,7 +46,7 @@ class TestMiniVault(unittest.TestCase):
     def test_6_drills_all_fire(self):
         r = run("drill")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertIn("14 / 14", r.stdout)
+        self.assertIn("9 / 9", r.stdout)
 
 
 if __name__ == "__main__":

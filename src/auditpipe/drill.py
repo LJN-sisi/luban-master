@@ -63,49 +63,7 @@ def _m_declarations(root: Path) -> None:
     p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def _claims_edit(root: Path, fn) -> None:
-    p = root / "vault/meta/claims.json"
-    d = json.loads(p.read_text(encoding="utf-8"))
-    fn(d)
-    p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
-
-
-def _m_evidence(root: Path) -> None:
-    p = root / "runs/r_auc/out.json"
-    p.write_text(p.read_text(encoding="utf-8") + "\n", encoding="utf-8")
-
-
-def _m_recompute(root: Path) -> None:
-    def fn(d):
-        d["claims"][0]["value"] = "0.999"
-    _claims_edit(root, fn)
-
-
-def _m_spec(root: Path) -> None:
-    def fn(d):
-        d["claims"][0]["spec_hash"] = "0" * 64
-    _claims_edit(root, fn)
-
-
-def _m_conservation(root: Path) -> None:
-    p = root / "runs/r_auc/manifest.json"
-    d = json.loads(p.read_text(encoding="utf-8"))
-    d["counts"]["total"] = int(d["counts"]["total"]) + 1
-    p.write_text(json.dumps(d, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
-
-
-def _m_kinds(root: Path) -> None:
-    def fn(d):
-        d["claims"][0]["kind"] = "assumed"
-    _claims_edit(root, fn)
-
-
 DRILLS = [
-    ("evidence: output changed after the run", _m_evidence, "evidence"),
-    ("recompute: paper value differs from the run output", _m_recompute, "recompute"),
-    ("spec: claim measured under another definition", _m_spec, "spec"),
-    ("conservation: used + excluded != total", _m_conservation, "conservation"),
-    ("kinds: assumed value appears in the paper", _m_kinds, "kinds"),
     ("numbers: unregistered value", _m_numbers, "numbers"),
     ("stale: superseded value without a marker", _m_stale, "stale"),
     ("links: missing wikilink target", _m_links, "links"),

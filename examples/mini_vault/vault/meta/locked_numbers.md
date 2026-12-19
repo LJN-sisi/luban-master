@@ -1,7 +1,7 @@
 # Locked numbers
 
-> Every 3-decimal number that may appear in the paper is listed here, in
-> `ledger.json`, or in `claims.json`. The `numbers` check fails on anything else.
+> Every 3-decimal number that may appear in the paper is listed here or in
+> `ledger.json`. The `numbers` check fails on anything else.
 
 | value | meaning | source |
 |---|---|---|

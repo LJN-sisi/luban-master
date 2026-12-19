@@ -9,8 +9,6 @@ locks = "vault/meta/locked_numbers.md"
 ledger = "vault/meta/ledger.json"
 sources = "vault/meta/sources.json"
 declarations = "vault/meta/declarations.json"
-runs = "runs"
-claims = "vault/meta/claims.json"
 
 [build]
 script = "vault/build.py"

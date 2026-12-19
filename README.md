@@ -6,6 +6,8 @@ Most "reproducibility" tooling checks whether code runs. This one checks whether
 
 Eighteen months of a real research project produced ~100 such checks, each added after a specific embarrassment (a number that silently changed, a stale claim left behind, a figure that drifted from its table). This repository packages the **five mechanisms** that carried the weight, plus nine generic checks and a runnable example.
 
+> Companion project: [`source-audit`](https://github.com/<org>/source-audit) checks whether each number was produced by a real run. This repository checks whether the document agrees with itself.
+
 > Design notes and the full rule list are in Chinese: [`docs/architecture.md`](docs/architecture.md), [`docs/checks.md`](docs/checks.md).
 
 ## The five mechanisms
@@ -41,11 +43,6 @@ auditpipe drill                       # 9 / 9 checks fire when provoked
 Expected `check` output:
 
 ```
-[PASS] evidence  (0 finding(s))
-[PASS] recompute  (0 finding(s))
-[PASS] spec  (0 finding(s))
-[PASS] conservation  (0 finding(s))
-[PASS] kinds  (0 finding(s))
 [PASS] links  (0 finding(s))
 [PASS] numbers  (0 finding(s))
 [PASS] stale  (0 finding(s))
@@ -60,29 +57,17 @@ Expected `check` output:
 Expected `drill` output:
 
 ```
-[ok] drill evidence: output changed after the run: expected `evidence` to fire
+[ok] drill numbers: unregistered value: expected `numbers` to fire
 ...
-drills caught: 14 / 14
+drills caught: 9 / 9
 ```
 
-## The fourteen checks
-
-**Layer 1 — was the number produced by a real run?** (`runs/<id>/manifest.json` + hash-chained `runs/index.jsonl`)
-
-| check | rule | what it catches |
-|---|---|---|
-| `evidence` | the chain verifies; every claim's run exists, succeeded, and its output still hashes to what the run recorded | a number with no run behind it, an output edited afterwards |
-| `recompute` | the value in the paper equals the value extracted from the run's output (`json_path`) | a number that changed after the run |
-| `spec` | the claim was measured under the same definition as its run (`spec_hash` = fingerprint of judge / anchor / seed / prompt set) | same name, different instrument |
-| `conservation` | every run: `total == used + sum(excluded)` | silently dropped failures / selective reporting |
-| `kinds` | every claim is `measured` / `derived` / `assumed`; an `assumed` value never enters a paper | invented numbers |
-
-**Layer 2 — does the document agree with itself?**
+## The nine checks
 
 | check | rule | what it catches |
 |---|---|---|
 | `links` | every `[[wikilink]]` and relative markdown link resolves inside the vault | broken cross-references |
-| `numbers` | every three-decimal number in the paper is listed in the **locked-numbers** table, the ledger, or the claims file | a number typed by hand into prose |
+| `numbers` | every three-decimal number in the paper is listed in the **locked-numbers** table or the ledger | a number typed by hand into prose |
 | `stale` | a superseded value may appear only on a line carrying a history marker | last week's number left in the text |
 | `parity` | two language versions carry the same numbers in every `<!-- sec:name -->` section | EN/CN drift |
 | `numbering` | H2 numbers and figure/table captions are sequential and unique | duplicated or skipped numbering |
@@ -91,29 +76,9 @@ drills caught: 14 / 14
 | `declarations` | counts the paper states about itself match reality | "we ran 9 checks" when there are 8 |
 | `empties` | no section is empty or a stub | a placeholder left in the trimmed version |
 
-## Recording a run
-
-Layer 1 only works if runs are recorded when they happen. `auditpipe.evidence.record_run` is the single writer:
-
-```python
-from auditpipe.evidence import record_run
-
-# ... your analysis writes runs/r_auc/out.json ...
-record_run(".", "r_auc", spec={"judge": "rule-v1", "seed": 0},
-           inputs=["vault/data/results.csv"],
-           outputs=["runs/r_auc/out.json"],
-           counts={"total": 40, "used": 36, "excluded": {"truncated": 4}})
-```
-
-It writes `runs/r_auc/manifest.json`, appends a record to `runs/index.jsonl` (each record links to the previous one by hash) and moves `runs/HEAD` to the new head. Then a `vault/meta/claims.json` binds each number to its run:
-
-```json
-{"claims": [{"id": "slope", "value": "0.042", "kind": "derived", "run": "r_auc",
-             "output": "runs/r_auc/out.json", "json_path": "slope",
-             "spec_hash": "…"}]}
-```
-
-What this buys is **tamper evidence**, not tamper proof: a changed file or a broken chain is caught, but anyone who can rewrite the whole folder can rewrite the chain too. Commit `runs/HEAD` (or the whole `runs/` folder) to a remote, or timestamp it, if you need more than that.
+**Was the number produced by a real run?** That is a different question, checked by
+[`source-audit`](https://github.com/<org>/source-audit) — recorded runs, claim→run
+binding, measurement-definition fingerprints, sample conservation.
 
 ## Adapting it to your paper
 
@@ -128,8 +93,6 @@ locks   = "vault/meta/locked_numbers.md"
 ledger  = "vault/meta/ledger.json"      # locked + superseded numbers
 sources = "vault/meta/sources.json"     # figure/table id -> data + script
 declarations = "vault/meta/declarations.json"
-runs = "runs"                        # run manifests + hash-chained index
-claims = "vault/meta/claims.json"   # number -> run binding
 
 [build]
 script = "vault/build.py"               # assembles the papers (and the figure)
