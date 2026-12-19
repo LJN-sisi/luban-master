@@ -6,7 +6,7 @@ Most "reproducibility" tooling checks whether code runs. This one checks whether
 
 Eighteen months of a real research project produced ~100 such checks, each added after a specific embarrassment (a number that silently changed, a stale claim left behind, a figure that drifted from its table). This repository packages the **five mechanisms** that carried the weight, plus nine generic checks and a runnable example.
 
-> Companion project: [`source-audit`](https://github.com/<org>/source-audit) checks whether each number was produced by a real run. This repository checks whether the document agrees with itself.
+> Companion project: [`devil-babata`](https://github.com/<org>/devil-babata) checks whether each number was produced by a real run. This repository checks whether the document agrees with itself.
 
 > Design notes and the full rule list are in Chinese: [`docs/architecture.md`](docs/architecture.md), [`docs/checks.md`](docs/checks.md).
 
@@ -77,7 +77,7 @@ drills caught: 9 / 9
 | `empties` | no section is empty or a stub | a placeholder left in the trimmed version |
 
 **Was the number produced by a real run?** That is a different question, checked by
-[`source-audit`](https://github.com/<org>/source-audit) — recorded runs, claim→run
+[`devil-babata`](https://github.com/<org>/devil-babata) — recorded runs, claim→run
 binding, measurement-definition fingerprints, sample conservation.
 
 ## Adapting it to your paper
