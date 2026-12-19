@@ -1,0 +1,11 @@
+# Changelog
+
+## v0.1.0 — 2026-12-20
+
+First public release of **luban-master** (command: `auditpipe`), a paper-consistency auditor.
+
+- `auditpipe check` — nine checks: `links`, `numbers`, `stale`, `parity`, `numbering`, `provenance`, `typography`, `declarations`, `empties`
+- `auditpipe coldstart` / `stability` / `freshness` / `freeze [--verify]` — rebuild, three byte-identical cold starts, freshness, freeze record
+- `auditpipe report [--out DIR]` — the Audit Passport: single-file `REPORT.html`, `REPORT.md`, `report.json`
+- `auditpipe drill` — breaks a copy nine ways and asserts the right check fires (9 / 9)
+- runnable two-language example under `examples/mini_vault/`, 9 tests, GitHub Actions CI
