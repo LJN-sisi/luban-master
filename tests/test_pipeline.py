@@ -75,6 +75,9 @@ class TestMiniVault(unittest.TestCase):
             self.assertNotIn("src=", h)
             self.assertNotIn("<link", h)
             self.assertLess(len(h), 200_000)
+            self.assertIn("class='seal pass'", h)
+            self.assertIn("核查", h)
+            self.assertNotIn("class='issues'", h)
         finally:
             import shutil
             shutil.rmtree(tmp, ignore_errors=True)
@@ -124,6 +127,8 @@ class TestMiniVault(unittest.TestCase):
             h = (out / "REPORT.html").read_text(encoding="utf-8")
             self.assertIn("FAILED", h)
             self.assertIn("Findings", h)
+            self.assertIn("class='issues'", h)
+            self.assertIn("unregistered number 0.999", h)
         finally:
             import shutil
             shutil.rmtree(tmp, ignore_errors=True)

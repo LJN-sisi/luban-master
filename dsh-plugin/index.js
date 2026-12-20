@@ -27,8 +27,8 @@ const PASSPORT_PATH = '/auditpipe/api/passport'
 /** The most recent report directory produced by auditpipe_report in this process. */
 let lastReportDir = ''
 const THEME_VARS = {
-  light: '--ink:#1a2740;--paper:#f5f2e9;--panel:#fffdf8;--muted:#6b6f7a;--rule:#d9d2bf;--accent:#1f4e8c;--ok:#2a7a5a;--bad:#b3372b',
-  dark: '--ink:#dde5f2;--paper:#0d1524;--panel:#131d31;--muted:#8a94a8;--rule:#24324d;--accent:#7aa9ef;--ok:#5fd0a0;--bad:#ff8574',
+  light: '--paper:#f1e7d3;--paper-deep:#e7dcc4;--panel:#fbf4e3;--ink:#221c14;--muted:#756855;--rule:#c8b68f;--rule-soft:#ded2b7;--seal:#a32a20;--seal-ink:#f7efdd;--gold:#9b7c45;--ok:#3e6b54;--bad:#a32a20;--accent:#2f4a5b',
+  dark: '--paper:#14100b;--paper-deep:#1b1610;--panel:#1f1a13;--ink:#eadfc6;--muted:#a6967d;--rule:#3d3424;--rule-soft:#2b2419;--seal:#c2473a;--seal-ink:#f7efdd;--gold:#b89a63;--ok:#7fbf9b;--bad:#e07a6b;--accent:#8ea8ba',
 }
 
 
