@@ -45,7 +45,6 @@ code{font-family:var(--mono); font-size:.82em; letter-spacing:0; background:var(
 .brand .dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--seal); transform:translateY(-2px)}
 .brand b{font-size:18px; letter-spacing:.06em; font-weight:600}
 .brand .br-zh{font-size:16px; letter-spacing:.1em}
-.brand .br-en{font-family:var(--song); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
 .meta{font-family:var(--mono); font-size:11.5px; letter-spacing:.02em; color:var(--muted)}
 .hero{display:flex; gap:32px; align-items:flex-start; padding:38px 0 26px}
 .hero-main{flex:1 1 auto; min-width:0}
@@ -63,7 +62,6 @@ code{font-family:var(--mono); font-size:.82em; letter-spacing:0; background:var(
 .count:first-child{border-left:0; padding-left:2px}
 .count b{display:block; font-family:var(--kai); font-size:30px; line-height:1.05; font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:.01em}
 .count .lab{display:block; font-family:var(--kai); font-size:12.5px; letter-spacing:.06em; margin-top:2px}
-.count .en{display:block; margin-top:1px}
 .en{font-family:var(--song); font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
 .ident{flex:0 0 150px; width:150px; display:flex; flex-direction:column; align-items:flex-end; gap:10px; text-align:right}
 .ident-meta{display:flex; flex-direction:column; align-items:flex-end; gap:8px; min-width:0}
@@ -83,15 +81,14 @@ h2.sec .num{font-family:var(--kai); font-size:14px; letter-spacing:.06em; color:
 h2.sec .zh-h{font-family:var(--kai)}
 h2.sec .en{font-size:11.5px; letter-spacing:.2em; font-weight:400}
 .tiles{display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:0; border-top:1px solid var(--rule); border-left:1px solid var(--rule)}
-.tile{position:relative; padding:14px 16px 12px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule);
- min-height:86px; background:var(--panel)}
+.tile{position:relative; padding:12px 16px 10px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule);
+ min-height:64px; background:var(--panel)}
 .tile.is-bad{background:var(--panel); background:color-mix(in srgb, var(--bad) 5%, var(--panel)); box-shadow:inset 3px 0 0 var(--bad)}
 .tile .row{display:flex; justify-content:space-between; align-items:baseline; gap:10px}
 .tile .nm{font-family:var(--mono); font-size:13px; letter-spacing:.01em; min-width:0; overflow-wrap:anywhere}
 .tile .nm em{font-style:normal; font-family:var(--kai); font-size:12px; letter-spacing:.06em; color:var(--muted); margin-left:8px}
 .tile .ok{color:var(--ok); font-family:var(--song); font-size:11.5px; letter-spacing:.12em; white-space:nowrap}
 .tile .bad{color:var(--bad); font-family:var(--song); font-size:11.5px; letter-spacing:.12em; white-space:nowrap}
-.tile .rule{font-size:11.8px; line-height:1.55; color:var(--muted); margin:8px 0 0}
 .issues{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:8px}
 .issues li{padding-top:8px; border-top:1px dashed var(--rule-soft); font-size:13px; line-height:1.6; overflow-wrap:anywhere}
 .issues .why{display:inline-block; font-family:var(--kai); font-size:9.5px; letter-spacing:.14em; color:var(--bad); border:1px solid var(--bad); padding:0 4px; margin-right:6px; vertical-align:1px; white-space:nowrap; line-height:1.5}
@@ -116,7 +113,7 @@ td code{font-size:11.5px}
 .badge{display:inline-block; font-family:var(--kai); font-size:11.5px; letter-spacing:.04em; padding:2px 9px; border:1px solid var(--ok); color:var(--ok); margin-right:6px}
 .badge.bad{border-color:var(--bad); color:var(--bad)}
 .note{font-family:var(--mono); font-size:11.5px; color:var(--muted); margin-left:6px; letter-spacing:0}
-.head-note{font-size:13px; margin:12px 0 0; line-height:1.9}
+.note-line{font-family:var(--song); font-size:12.5px; letter-spacing:.02em; color:var(--muted); margin:10px 0 0}
 pre{font-family:var(--mono); font-size:12px; line-height:1.75; letter-spacing:0; background:var(--panel); border:1px solid var(--rule); border-left:3px solid var(--accent); padding:14px 18px; overflow:auto; margin:0}
 .finding{border-left:4px solid var(--bad); background:var(--panel); padding:10px 16px; margin:10px 0; font-size:13.5px; line-height:1.7; overflow-wrap:anywhere}
 .finding .ck{font-family:var(--mono); font-size:12px; color:var(--bad); margin-right:6px}
@@ -170,7 +167,7 @@ footer{margin-top:56px; border-top:1px solid var(--rule); padding-top:14px; text
 <div class="frame">
 <span class='corner tl'><svg viewBox='0 0 26 26' width='26' height='26' fill='none' stroke='currentColor' stroke-width='1.4' aria-hidden='true'><path d='M2 25V2h23'/><path d='M7 20V7h13'/><path d='M12 15v-3h3'/></svg></span><span class='corner tr'><svg viewBox='0 0 26 26' width='26' height='26' fill='none' stroke='currentColor' stroke-width='1.4' aria-hidden='true'><path d='M2 25V2h23'/><path d='M7 20V7h13'/><path d='M12 15v-3h3'/></svg></span><span class='corner br'><svg viewBox='0 0 26 26' width='26' height='26' fill='none' stroke='currentColor' stroke-width='1.4' aria-hidden='true'><path d='M2 25V2h23'/><path d='M7 20V7h13'/><path d='M12 15v-3h3'/></svg></span><span class='corner bl'><svg viewBox='0 0 26 26' width='26' height='26' fill='none' stroke='currentColor' stroke-width='1.4' aria-hidden='true'><path d='M2 25V2h23'/><path d='M7 20V7h13'/><path d='M12 15v-3h3'/></svg></span><aside class='tick' aria-hidden='true'><span class='tick-zh'>审计凭证</span><span class='tick-en'>auditpipe</span></aside>
 <header class="masthead">
-  <div class='brand'><span class='dot'></span><b>auditpipe</b><span class='br-zh'>论文自洽</span><span class='br-en'>paper-consistency audit</span></div>
+  <div class='brand'><span class='dot'></span><b>auditpipe</b><span class='br-zh'>论文自洽</span></div>
   <div class="meta">luban-master 0.1.0 · 2026-12-19T15:24:11Z</div>
 </header>
 
@@ -180,18 +177,18 @@ footer{margin-top:56px; border-top:1px solid var(--rule); padding-top:14px; text
       <svg class='seal pass' viewBox='0 0 120 120' role='img' aria-label='校讫印'><rect x='2' y='2' width='116' height='116' rx='7' fill='var(--seal)'/><rect x='8.5' y='8.5' width='103' height='103' rx='3' fill='none' stroke='var(--seal-ink)' stroke-width='2'/><text class='seal-t' x='60' y='52' text-anchor='middle'>校</text><text class='seal-t' x='60' y='98' text-anchor='middle'>讫</text></svg>
       <div class="verdict-text">
         <p class="status">AUDITED</p>
-        <p class="oneline">All 11 checks passed on 3 artifacts; 3 cold starts byte-identical; freeze match.</p>
+        <p class="oneline">All checks passed.</p>
       </div>
     </div>
-    <div class="counts"><div class='count'><b>11/11</b><span class='lab'>通过</span><span class='en'>checks pass</span></div><div class='count'><b>3</b><span class='lab'>产物</span><span class='en'>artifacts</span></div><div class='count'><b>3×</b><span class='lab'>冷启动</span><span class='en'>cold starts</span></div><div class='count'><b>已冻结</b><span class='lab'>冻结</span><span class='en'>freeze</span></div></div>
+    <div class="counts"><div class='count'><b>11/11</b><span class='lab'>通过</span></div><div class='count'><b>3</b><span class='lab'>产物</span></div><div class='count'><b>3×</b><span class='lab'>冷启动</span></div><div class='count'><b>已冻结</b><span class='lab'>冻结</span></div></div>
   </div>
-  <div class='ident'><div class='print'><svg viewBox="0 0 72 72" role="img" aria-label="report fingerprint" fill="currentColor"><rect x="16" y="0" width="7" height="7" rx="1.2"/><rect x="48" y="0" width="7" height="7" rx="1.2"/><rect x="24" y="8" width="7" height="7" rx="1.2"/><rect x="40" y="8" width="7" height="7" rx="1.2"/><rect x="24" y="16" width="7" height="7" rx="1.2"/><rect x="40" y="16" width="7" height="7" rx="1.2"/><rect x="16" y="24" width="7" height="7" rx="1.2"/><rect x="48" y="24" width="7" height="7" rx="1.2"/><rect x="0" y="32" width="7" height="7" rx="1.2"/><rect x="64" y="32" width="7" height="7" rx="1.2"/><rect x="8" y="32" width="7" height="7" rx="1.2"/><rect x="56" y="32" width="7" height="7" rx="1.2"/><rect x="0" y="40" width="7" height="7" rx="1.2"/><rect x="64" y="40" width="7" height="7" rx="1.2"/><rect x="8" y="40" width="7" height="7" rx="1.2"/><rect x="56" y="40" width="7" height="7" rx="1.2"/><rect x="32" y="48" width="7" height="7" rx="1.2"/><rect x="0" y="64" width="7" height="7" rx="1.2"/><rect x="64" y="64" width="7" height="7" rx="1.2"/></svg></div><div class='ident-meta'><div class='cap'>凭证纹 · report seal</div><div class='sha'>report sha256<br>287b69f8cf47504d5c850133712ed6c3a2db149f31508e854b7186a2e6728920</div></div></div>
+  <div class='ident'><div class='print'><svg viewBox="0 0 72 72" role="img" aria-label="report fingerprint" fill="currentColor"><rect x="16" y="0" width="7" height="7" rx="1.2"/><rect x="48" y="0" width="7" height="7" rx="1.2"/><rect x="24" y="8" width="7" height="7" rx="1.2"/><rect x="40" y="8" width="7" height="7" rx="1.2"/><rect x="24" y="16" width="7" height="7" rx="1.2"/><rect x="40" y="16" width="7" height="7" rx="1.2"/><rect x="16" y="24" width="7" height="7" rx="1.2"/><rect x="48" y="24" width="7" height="7" rx="1.2"/><rect x="0" y="32" width="7" height="7" rx="1.2"/><rect x="64" y="32" width="7" height="7" rx="1.2"/><rect x="8" y="32" width="7" height="7" rx="1.2"/><rect x="56" y="32" width="7" height="7" rx="1.2"/><rect x="0" y="40" width="7" height="7" rx="1.2"/><rect x="64" y="40" width="7" height="7" rx="1.2"/><rect x="8" y="40" width="7" height="7" rx="1.2"/><rect x="56" y="40" width="7" height="7" rx="1.2"/><rect x="32" y="48" width="7" height="7" rx="1.2"/><rect x="0" y="64" width="7" height="7" rx="1.2"/><rect x="64" y="64" width="7" height="7" rx="1.2"/></svg></div><div class='ident-meta'><div class='cap'>凭证纹</div><div class='sha'>report sha256<br>287b69f8cf47504d5c850133712ed6c3a2db149f31508e854b7186a2e6728920</div></div></div>
 </section>
 
-<div class='zh'><h2>中文摘要</h2><ul><li>11 条检查全部通过：9 条内容检查 + freshness + freeze；3 个产物。</li><li>3 次冷启动产物逐字节一致；冻结记录与磁盘一致。</li><li>数字是否真的来自一次运行，由配套审计 <code>devil-babata</code> 负责（本凭证不覆盖）。</li></ul></div>
+<div class='zh'><h2>中文摘要</h2><ul><li>11 条检查全部通过（含 freshness + freeze）；3 个产物。</li><li>3 次冷启动逐字节一致；冻结与磁盘一致。</li></ul></div>
 
 <h2 class='sec'><span class='num'>壹</span><span class='zh-h'>核查</span><span class='en'>Checks</span></h2>
-<div class="tiles"><div class='tile'><div class='row'><span class='nm'>links<em>链接</em></span><span class='ok'>✓ PASS</span></div><p class='rule'>every wikilink and relative markdown link resolves inside the vault</p></div><div class='tile'><div class='row'><span class='nm'>numbers<em>数字</em></span><span class='ok'>✓ PASS</span></div><p class='rule'>every three-decimal number is in the locked-numbers table or the ledger</p></div><div class='tile'><div class='row'><span class='nm'>stale<em>过期</em></span><span class='ok'>✓ PASS</span></div><p class='rule'>a superseded value appears only on a line carrying a history marker</p></div><div class='tile'><div class='row'><span class='nm'>parity<em>对齐</em></span><span class='ok'>✓ PASS</span></div><p class='rule'>two language versions carry the same numbers in every section</p></div><div class='tile'><div class='row'><span class='nm'>numbering<em>编号</em></span><span class='ok'>✓ PASS</span></div><p class='rule'>headings and captions are sequential and unique</p></div><div class='tile'><div class='row'><span class='nm'>provenance<em>来源</em></span><span class='ok'>✓ PASS</span></div><p class='rule'>each declared source exists and is referenced</p></div><div class='tile'><div class='row'><span class='nm'>typography<em>排版</em></span><span class='ok'>✓ PASS</span></div><p class='rule'>no double separators, no CJK spaces, no ASCII punctuation next to CJK</p></div><div class='tile'><div class='row'><span class='nm'>declarations<em>声明</em></span><span class='ok'>✓ PASS</span></div><p class='rule'>counts the paper states about itself match reality</p></div><div class='tile'><div class='row'><span class='nm'>empties<em>空项</em></span><span class='ok'>✓ PASS</span></div><p class='rule'>no section is empty or a stub</p></div><div class='tile'><div class='row'><span class='nm'>freshness</span><span class='ok'>✓ PASS</span></div><p class='rule'>the shipped artifacts are still the ones the stability run certified</p></div><div class='tile'><div class='row'><span class='nm'>freeze</span><span class='ok'>✓ PASS</span></div><p class='rule'>the deliverables still match the freeze record</p></div></div>
+<div class="tiles"><div class='tile'><div class='row'><span class='nm'>links<em>链接</em></span><span class='ok'>✓ PASS</span></div></div><div class='tile'><div class='row'><span class='nm'>numbers<em>数字</em></span><span class='ok'>✓ PASS</span></div></div><div class='tile'><div class='row'><span class='nm'>stale<em>过期</em></span><span class='ok'>✓ PASS</span></div></div><div class='tile'><div class='row'><span class='nm'>parity<em>对齐</em></span><span class='ok'>✓ PASS</span></div></div><div class='tile'><div class='row'><span class='nm'>numbering<em>编号</em></span><span class='ok'>✓ PASS</span></div></div><div class='tile'><div class='row'><span class='nm'>provenance<em>来源</em></span><span class='ok'>✓ PASS</span></div></div><div class='tile'><div class='row'><span class='nm'>typography<em>排版</em></span><span class='ok'>✓ PASS</span></div></div><div class='tile'><div class='row'><span class='nm'>declarations<em>声明</em></span><span class='ok'>✓ PASS</span></div></div><div class='tile'><div class='row'><span class='nm'>empties<em>空项</em></span><span class='ok'>✓ PASS</span></div></div><div class='tile'><div class='row'><span class='nm'>freshness</span><span class='ok'>✓ PASS</span></div></div><div class='tile'><div class='row'><span class='nm'>freeze</span><span class='ok'>✓ PASS</span></div></div></div>
 
 <h2 class='sec'><span class='num'>贰</span><span class='zh-h'>产物指纹</span><span class='en'>Artifacts → digests</span></h2>
 <div class="tw"><table>
@@ -201,25 +198,24 @@ footer{margin-top:56px; border-top:1px solid var(--rule); padding-top:14px; text
 
 <h2 class='sec'><span class='num'>叁</span><span class='zh-h'>三次冷启动</span><span class='en'>Three cold starts</span></h2>
 <div class="passes"><div class='pass'><b>第 一 次</b>0.8s</div><div class='pass'><b>第 二 次</b>0.8s</div><div class='pass'><b>第 三 次</b>0.8s</div></div>
-<p class="head-note"><span class='badge'>三次冷启动 · 逐字节一致</span> &nbsp; <span class="badge">冻结：已冻结</span> &nbsp; <span class="note">冻结备注：v0.1 sample</span></p>
+<p class='note-line'>冻结备注：v0.1 sample</p>
 
 <h2 class='sec'><span class='num'>肆</span><span class='zh-h'>自行复核</span><span class='en'>Verify it yourself</span></h2>
-<pre>auditpipe check            # 11 checks
-auditpipe coldstart        # rebuild from sources, then check again
-auditpipe stability        # 3 cold starts, byte-identical?
-auditpipe freeze --verify  # deliverables vs freeze record</pre>
+<pre>auditpipe check
+auditpipe coldstart
+auditpipe stability
+auditpipe freeze --verify</pre>
 
 
 
 <h2 class='sec'><span class='num'>伍</span><span class='zh-h'>此证不足</span><span class='en'>What this does not establish</span></h2>
 <div class="limits"><ul>
-<li>it checks the document against itself — <b>not</b> whether the numbers came from a real run (that is the job of <a href="https://github.com/&lt;org&gt;/devil-babata">devil-babata</a>).</li>
+<li>it checks the document against itself, not whether the numbers came from a real run (that is <a href="https://github.com/&lt;org&gt;/devil-babata">devil-babata</a>'s job).</li>
 <li><b>tamper-evident, not tamper-proof.</b></li>
-<li>it never re-derives a statistic.</li>
-<li>it cannot replace pre-registration.</li>
+<li>it never re-derives a statistic, and cannot replace pre-registration.</li>
 </ul></div>
 
-<footer>Generated by auditpipe 0.1.0 on 2026-12-19T15:24:11Z · config: audit.toml · report sha256 287b69f8cf47504d</footer>
+<footer>report sha256 287b69f8cf47504d</footer>
 </div>
 </main>
 </body>

@@ -46,7 +46,6 @@ code{font-family:var(--mono); font-size:.82em; letter-spacing:0; background:var(
 .brand .dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--seal); transform:translateY(-2px)}
 .brand b{font-size:18px; letter-spacing:.06em; font-weight:600}
 .brand .br-zh{font-size:16px; letter-spacing:.1em}
-.brand .br-en{font-family:var(--song); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
 .meta{font-family:var(--mono); font-size:11.5px; letter-spacing:.02em; color:var(--muted)}
 .hero{display:flex; gap:32px; align-items:flex-start; padding:38px 0 26px}
 .hero-main{flex:1 1 auto; min-width:0}
@@ -64,7 +63,6 @@ code{font-family:var(--mono); font-size:.82em; letter-spacing:0; background:var(
 .count:first-child{border-left:0; padding-left:2px}
 .count b{display:block; font-family:var(--kai); font-size:30px; line-height:1.05; font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:.01em}
 .count .lab{display:block; font-family:var(--kai); font-size:12.5px; letter-spacing:.06em; margin-top:2px}
-.count .en{display:block; margin-top:1px}
 .en{font-family:var(--song); font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
 .ident{flex:0 0 150px; width:150px; display:flex; flex-direction:column; align-items:flex-end; gap:10px; text-align:right}
 .ident-meta{display:flex; flex-direction:column; align-items:flex-end; gap:8px; min-width:0}
@@ -84,15 +82,14 @@ h2.sec .num{font-family:var(--kai); font-size:14px; letter-spacing:.06em; color:
 h2.sec .zh-h{font-family:var(--kai)}
 h2.sec .en{font-size:11.5px; letter-spacing:.2em; font-weight:400}
 .tiles{display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:0; border-top:1px solid var(--rule); border-left:1px solid var(--rule)}
-.tile{position:relative; padding:14px 16px 12px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule);
- min-height:86px; background:var(--panel)}
+.tile{position:relative; padding:12px 16px 10px; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule);
+ min-height:64px; background:var(--panel)}
 .tile.is-bad{background:var(--panel); background:color-mix(in srgb, var(--bad) 5%, var(--panel)); box-shadow:inset 3px 0 0 var(--bad)}
 .tile .row{display:flex; justify-content:space-between; align-items:baseline; gap:10px}
 .tile .nm{font-family:var(--mono); font-size:13px; letter-spacing:.01em; min-width:0; overflow-wrap:anywhere}
 .tile .nm em{font-style:normal; font-family:var(--kai); font-size:12px; letter-spacing:.06em; color:var(--muted); margin-left:8px}
 .tile .ok{color:var(--ok); font-family:var(--song); font-size:11.5px; letter-spacing:.12em; white-space:nowrap}
 .tile .bad{color:var(--bad); font-family:var(--song); font-size:11.5px; letter-spacing:.12em; white-space:nowrap}
-.tile .rule{font-size:11.8px; line-height:1.55; color:var(--muted); margin:8px 0 0}
 .issues{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:8px}
 .issues li{padding-top:8px; border-top:1px dashed var(--rule-soft); font-size:13px; line-height:1.6; overflow-wrap:anywhere}
 .issues .why{display:inline-block; font-family:var(--kai); font-size:9.5px; letter-spacing:.14em; color:var(--bad); border:1px solid var(--bad); padding:0 4px; margin-right:6px; vertical-align:1px; white-space:nowrap; line-height:1.5}
@@ -117,7 +114,7 @@ td code{font-size:11.5px}
 .badge{display:inline-block; font-family:var(--kai); font-size:11.5px; letter-spacing:.04em; padding:2px 9px; border:1px solid var(--ok); color:var(--ok); margin-right:6px}
 .badge.bad{border-color:var(--bad); color:var(--bad)}
 .note{font-family:var(--mono); font-size:11.5px; color:var(--muted); margin-left:6px; letter-spacing:0}
-.head-note{font-size:13px; margin:12px 0 0; line-height:1.9}
+.note-line{font-family:var(--song); font-size:12.5px; letter-spacing:.02em; color:var(--muted); margin:10px 0 0}
 pre{font-family:var(--mono); font-size:12px; line-height:1.75; letter-spacing:0; background:var(--panel); border:1px solid var(--rule); border-left:3px solid var(--accent); padding:14px 18px; overflow:auto; margin:0}
 .finding{border-left:4px solid var(--bad); background:var(--panel); padding:10px 16px; margin:10px 0; font-size:13.5px; line-height:1.7; overflow-wrap:anywhere}
 .finding .ck{font-family:var(--mono); font-size:12px; color:var(--bad); margin-right:6px}
@@ -256,11 +253,10 @@ def _tile(ck: dict, findings: list, gloss: dict) -> str:
                 for f in findings)
         else:
             items = ("<li><span class='why'>问题</span><span class='msg'>"
-                     "该检查未通过，未返回详情（见下方问题清单）。</span></li>")
+                     "该检查未通过，未返回详情。</span></li>")
         issues = "<ul class='issues'>" + items + "</ul>"
-    return ("<div class='tile%s'><div class='row'><span class='nm'>%s</span>%s</div>"
-            "<p class='rule'>%s</p>%s</div>"
-            % (" is-bad" if bad else "", name, mark, _e(ck.get("rule", "")), issues))
+    return ("<div class='tile%s'><div class='row'><span class='nm'>%s</span>%s</div>%s</div>"
+            % (" is-bad" if bad else "", name, mark, issues))
 
 
 def render_html(d: dict) -> str:
@@ -289,14 +285,11 @@ def render_html(d: dict) -> str:
                       % (CN_NUM.get(i + 1, str(i + 1)), _e(t)))
     if not d["stability"]["passes"]:
         passes = ["<div class='pass'><b>稳定态</b>未记录</div>"]
-    ident_badge = ("<span class='badge'>三次冷启动 · 逐字节一致</span>"
-                   if d["stability"]["identical"] else
-                   "<span class='badge bad'>稳定态未确认</span>")
     fz = d["freeze"]
     fz_state = "frozen" if (fz["present"] and s["freeze"] == "match") else (
         "changed" if fz["present"] else "not frozen")
     fz_zh = {"frozen": "已冻结", "changed": "已变更", "not frozen": "未冻结"}.get(fz_state, fz_state)
-    fz_line = ("冻结备注：%s" % _e(fz["note"])) if fz.get("note") else "冻结备注：—"
+    note_line = ("<p class='note-line'>冻结备注：%s</p>" % _e(fz["note"])) if fz.get("note") else ""
 
     finding_html = ""
     nums = iter(["壹", "贰", "叁", "肆", "伍", "陆", "柒"])
@@ -314,30 +307,27 @@ def render_html(d: dict) -> str:
     n_limits = next(nums)
 
     if ok:
-        zh = ["%d 条检查全部通过：%d 条内容检查 + freshness + freeze；%d 个产物。" % (s["checks"], s["checks"] - 2, s["artifacts"]),
-              "3 次冷启动产物逐字节一致；冻结记录与磁盘一致。" if s["stability_identical"] else "稳定态记录：%s。" % s["stability_identical"],
-              "数字是否真的来自一次运行，由配套审计 <code>devil-babata</code> 负责（本凭证不覆盖）。"]
+        zh = ["%d 条检查全部通过（含 freshness + freeze）；%d 个产物。" % (s["checks"], s["artifacts"]),
+              "3 次冷启动逐字节一致；冻结与磁盘一致。" if s["stability_identical"] else "稳定态未确认。"]
     else:
-        zh = ["<b>%d 条检查报告了问题</b>，见下方标 ✗ 的检查框与问题清单。" % s["failed"],
-              "冻结状态：%s；稳定态：%s。" % (
-                  fz_zh, "逐字节一致" if s["stability_identical"] else "未确认")]
+        zh = ["<b>%d 条检查报告了问题</b>。" % s["failed"]]
     zh_html = "<div class='zh'><h2>中文摘要</h2><ul>" + "".join("<li>%s</li>" % z for z in zh) + "</ul></div>"
 
     counts = "".join(
-        "<div class='count'><b>%s</b><span class='lab'>%s</span><span class='en'>%s</span></div>" % (v, zh_label, en)
-        for v, zh_label, en in (
-            ("%d/%d" % (s["passed"], s["checks"]), "通过", "checks pass"),
-            (s["artifacts"], "产物", "artifacts"),
-            ("%d×" % (s["stability_passes"] if s["stability_passes"] else 0), "冷启动", "cold starts"),
-            (fz_zh, "冻结", "freeze"),
+        "<div class='count'><b>%s</b><span class='lab'>%s</span></div>" % (v, zh_label)
+        for v, zh_label in (
+            ("%d/%d" % (s["passed"], s["checks"]), "通过"),
+            (s["artifacts"], "产物"),
+            ("%d×" % (s["stability_passes"] if s["stability_passes"] else 0), "冷启动"),
+            (fz_zh, "冻结"),
         ))
 
     ident = ("<div class='ident'><div class='print'>%s</div>"
-             "<div class='ident-meta'><div class='cap'>凭证纹 · report seal</div>"
+             "<div class='ident-meta'><div class='cap'>凭证纹</div>"
              "<div class='sha'>report sha256<br>%s</div></div></div>"
              % (identicon(d["report_sha256"]), _e(d["report_sha256"])))
     brand = ("<div class='brand'><span class='dot'></span><b>auditpipe</b>"
-             "<span class='br-zh'>论文自洽</span><span class='br-en'>paper-consistency audit</span></div>")
+             "<span class='br-zh'>论文自洽</span></div>")
 
     return """<!doctype html>
 <html lang="en">
@@ -383,25 +373,24 @@ def render_html(d: dict) -> str:
 
 %(h_passes)s
 <div class="passes">%(passes_html)s</div>
-<p class="head-note">%(ident_badge)s &nbsp; <span class="badge%(fzcls)s">冻结：%(fz_zh)s</span> &nbsp; <span class="note">%(fz_line)s</span></p>
+%(note_line)s
 
 %(h_verify)s
-<pre>auditpipe check            # %(checks)d checks
-auditpipe coldstart        # rebuild from sources, then check again
-auditpipe stability        # 3 cold starts, byte-identical?
-auditpipe freeze --verify  # deliverables vs freeze record</pre>
+<pre>auditpipe check
+auditpipe coldstart
+auditpipe stability
+auditpipe freeze --verify</pre>
 
 %(findings)s
 
 %(h_limits)s
 <div class="limits"><ul>
-<li>it checks the document against itself — <b>not</b> whether the numbers came from a real run (that is the job of <a href="https://github.com/&lt;org&gt;/devil-babata">devil-babata</a>).</li>
+<li>it checks the document against itself, not whether the numbers came from a real run (that is <a href="https://github.com/&lt;org&gt;/devil-babata">devil-babata</a>'s job).</li>
 <li><b>tamper-evident, not tamper-proof.</b></li>
-<li>it never re-derives a statistic.</li>
-<li>it cannot replace pre-registration.</li>
+<li>it never re-derives a statistic, and cannot replace pre-registration.</li>
 </ul></div>
 
-<footer>Generated by %(tool)s %(ver)s on %(gen)s · config: audit.toml · report sha256 %(rsha16)s</footer>
+<footer>report sha256 %(rsha16)s</footer>
 </div>
 </main>
 </body>
@@ -415,9 +404,8 @@ auditpipe freeze --verify  # deliverables vs freeze record</pre>
         "badcls": "" if ok else " fail",
         "status": "AUDITED" if ok else "FAILED",
         "oneline": _e(
-            ("All %d checks passed on %d artifacts; 3 cold starts byte-identical; freeze match."
-             % (s["checks"], s["artifacts"])) if ok else
-            ("%d of %d checks reported findings; see the checks marked ✗ below." % (s["failed"], s["checks"]))),
+            "All checks passed." if ok else
+            ("%d of %d checks reported findings." % (s["failed"], s["checks"]))),
         "counts": counts,
         "ident": ident,
         "brand": brand,
@@ -435,10 +423,7 @@ auditpipe freeze --verify  # deliverables vs freeze record</pre>
         "tiles": tiles,
         "art": "".join(art_rows),
         "passes_html": "".join(passes),
-        "ident_badge": ident_badge,
-        "fzcls": "" if fz_state == "frozen" else " bad",
-        "fz_zh": fz_zh,
-        "fz_line": fz_line,
+        "note_line": note_line,
         "findings": finding_html,
         "gen": _e(d["generated"]),
         "checks": s["checks"],

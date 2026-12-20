@@ -17,14 +17,14 @@
 | **Masthead** | 工具名、版本、仓库；右侧竖排题签「审计凭证」 | `auditpipe · 论文自洽` / `luban-master`（宣纸朱印版式） |
 | **Hero** | 大字 `AUDITED` / `FAILED`，一行结论，四个计数 | 11 条检查全过才是 `AUDITED`（9 条内容检查 + freshness + freeze） |
 | **指纹** | 右上角「印面」+ `report sha256` | 图形由报告指纹确定；同一状态 → 同一指纹 |
-| **中文摘要** | 3 条要点 | 给中文读者的速览 |
-| **Checks** | 11 张检查卡片 | 每张都写出它检查什么；**不通过时卡片里直接列出问题与出处**（红线框 + `问题` 条目） |
+| **中文摘要** | 2 条要点 | 给中文读者的速览 |
+| **Checks** | 11 张检查卡片：中文注 + ✓/✗ | 规则见 `docs/checks.md`；**不通过时卡片里直接列出问题与出处**（红线框 + `问题` 条目） |
 | **Artifacts → digests** | 产物、sha256、冻结状态（一致 / 已变 / 未冻结） | 交付物指纹表 |
 | **Three cold starts** | 3 次冷启动耗时 + `byte-identical` 徽章 | 可复现性的证据 |
 | **Freeze** | 冻结状态与 note | 交付物是否还是当时那份 |
 | **Verify it yourself** | 四条命令 | 复制即可自行复核 |
 | **Findings** | 只在失败时出现 | 检查名、消息、位置 |
-| **What this does not establish** | 四条限制 | 这份凭证**不能**证明什么 |
+| **What this does not establish** | 三条限制 | 这份凭证**不能**证明什么 |
 
 ## 二、几处细节
 
