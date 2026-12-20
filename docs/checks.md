@@ -1,83 +1,121 @@
-# 规则与扩展：九个检查、怎么加一个检查
+# 参考：数据模型、九个检查与扩展
 
-> 这份文档是 **reference**（查规则用），不是教程。设计动机见 [`architecture.md`](architecture.md)。
+这篇文档提供字段与规则，供查阅。设计动机见 [`architecture.md`](architecture.md)，报告页面说明见 [`report.md`](report.md)。
 
-## 一、九个检查的精确规则
+## 数据模型
 
-每个检查返回 `Finding(check, message, where, level)` 列表；`level="error"` 使检查判为 FAIL。
+### `audit.toml`
 
-| 名称 | 输入 | 规则 | 常见误报与处理 |
-|---|---|---|---|
-| `links` | `vault/**/*.md` | `[[目标]]` 在 vault 内能按文件名（去扩展名）解析，或相对当前文件存在；相对 Markdown 链接的目标文件存在。`http(s)://` 跳过 | Obsidian 里 [[note#标题]] 的锚点不校验；外部链接不查 |
-| `numbers` | 两个 paper | 文中每个**恰好 3 位小数**的数（正则 `(?<![\w.])(\d+\.\d{3})(?!\w)`）必须出现在 `locked_numbers.md` 或 `ledger.json` 的 `locked` 里 | 出现 4 位小数（截断）、科学计数法时不匹配；如需要请加规则 |
-| `stale` | paper + `ledger.json` | `ledger.superseded` 里每个旧值，若在 paper 中出现，**该行必须**含 `旧`/`old`/`superseded`/`历史`/`earlier` 之一 | 建议只在方法节的历史说明里提旧值 |
-| `parity` | 两个 paper | 按 `<!-- sec:名字 -->` 切段；段集合一致；每段内**所有小数**（正则 `\d+\.\d+`）排序后逐一相等 | 表格里的整数不参与；多语言版本若有语言特有数字（如百分号差异），需统一写法 |
-| `numbering` | paper | `## N. ` 的 N 从 1 连续；`**Figure N**`/`**图 N**`、`**Table N**`/`**表 N**` 各自从 1 连续且不重复 | 附录用字母编号时不被检查；图表编号若跨文件，需把它们放进同一篇 paper |
-| `provenance` | `sources.json` + paper | 每个 key 的 `data`/`script` 文件存在（相对项目根）；且 key 在 paper 里至少出现一次 | 一个来源对应多张图时用列表；建议 id 出现在 caption 里 |
-| `typography` | paper | 连续两行 `---` 报错；两汉字之间夹空白报错；汉字紧邻 ASCII 逗号/分号/冒号/叹号/问号报错 | 中文标点本身（，；：！？）不报；英文句号紧跟中文数字不报（建议写 `为 0.042`） |
-| `declarations` | `declarations.json` + paper | `checks` 必须等于当前注册的检查数；`sections` 必须等于第一版 paper 的节数 | 新增检查后要同步这个数 |
-| `empties` | paper | 每节（`<!-- sec: -->` 段）去掉标题行、表格行、引用行后，剩余字符 ≥ 30 | 纯图节会被判空——把图注写进正文 |
+```toml
+[paths]
+vault = "vault"                          # 默认 vault
+build = "build"                          # 默认 build
+papers = ["build/paper_en.md", "build/paper_cn.md"]
+locks = "vault/meta/locked_numbers.md"   # 以下五项可省略
+ledger = "vault/meta/ledger.json"
+sources = "vault/meta/sources.json"
+declarations = "vault/meta/declarations.json"
 
-## 二、在一个新项目上落地（步骤）
+[build]
+script = "vault/build.py"                # 可省略；有它时 coldstart 会运行
 
-1. 把分节源放进 `vault/sections/en|cn/`，每节在标题下放 `<!-- sec:名字 -->`；
-2. 写 `vault/build.py`：读分节源 → 拼成 `build/paper_en.md`、`build/paper_cn.md`、生成图；
-3. 建 `vault/meta/`：
-   - `locked_numbers.md`：每个可上正文的 3 位小数（值 / 含义 / 数据文件）；
-   - `ledger.json`：`locked` 列表 + `superseded` 映射；
-   - `sources.json`：图表 id → `data` 与 `script`；
-   - `declarations.json`：`checks`、`sections` 两个数；
-4. 写 `audit.toml`（照 `examples/mini_vault/audit.toml`）；
-5. 依次跑 `coldstart → check → stability → freshness → freeze → report → drill`。
+[stability]
+artifacts = ["build/paper_en.md", "build/paper_cn.md", "build/figures/fig1.png"]
 
-## 三、怎么加一个检查
+[state]
+stability = "state/stability.json"       # 默认 state/stability.json
+freeze = "state/freeze.json"             # 默认 state/freeze.json
+reports = "reports"                      # 默认 reports
+```
 
-三步：
+相对路径都相对 `audit.toml` 所在目录解析。未列出的键（例如 `[project]`）不会被读取。
 
-1. 在 `src/auditpipe/checks.py` 里加一个函数：
+### 输入文件
+
+| 文件 | 格式与用途 |
+|---|---|
+| `papers` | Markdown；所有文本检查的对象 |
+| `locks` | Markdown；其中所有三位小数被当作已登记数字 |
+| `ledger` | JSON：`{"locked": [...], "superseded": {"旧值": "新值"}}` |
+| `sources` | JSON：`{"fig1": {"data": "vault/data/results.csv", "script": "vault/build.py"}}`，值为相对项目根的路径 |
+| `declarations` | JSON：`{"checks": 9, "sections": 2}`，两个键都可省略 |
+
+### 分节标记
+
+`<!-- sec:NAME -->`（`NAME` 为字母、数字、`_`、`.`、`-`）把论文切成若干节。`parity`、`declarations`、`empties` 都以它为边界。标记之后的文本一直算到下一个标记，就是该节的正文（原样，不剔除标题行或表格行）。
+
+### 状态文件
+
+- `state/stability.json`：`{passes, identical, clean, hashes, seconds}`，由 `auditpipe stability` 写出；`hashes` 是产物相对路径 → sha256。
+- `state/freeze.json`：`{note, files}`，由 `auditpipe freeze` 写出；`files` 是产物相对路径 → sha256。
+
+## 九个检查
+
+每条检查是 `Config -> list[Finding]` 的纯函数；只要有一条 `level="error"` 的 finding，该检查即 FAIL。
+
+| 检查 | 读取 | 判定 |
+|---|---|---|
+| `links` | `vault/**/*.md` | vault 不存在即报错。`[[目标]]`（可带 `#锚点`、`|别名`）：目标等于 vault 内任一文件的文件名或去扩展名后的文件名，或相对当前文件存在；相对 Markdown 链接 `](target)`：`http(s)://` 与 `#` 开头的跳过，其余必须相对当前文件存在。锚点不校验 |
+| `numbers` | papers、locks、ledger | 已登记集合 = locks 文本里的三位小数 ∪ ledger 的 `locked`。每个 paper（缺失即报错）里每个不同的三位小数都必须在集合中。正则：`(?<![\w.])(\d+\.\d{3})(?!\w)` |
+| `stale` | papers、ledger | 没有 ledger 时通过。`ledger.superseded` 的每个旧值，若出现在某行，该行必须含 `旧` / `old` / `superseded` / `历史` / `earlier` 之一（区分大小写的子串） |
+| `parity` | papers | 少于两篇、或有 paper 不存在时通过。逐篇按 `<!-- sec:NAME -->` 分节：节集合不同即报错；共有节内所有小数（任意位数，非三位小数的也算）排序后不一致即报错 |
+| `numbering` | papers | 每个 paper 内：`^## N. 标题` 的 N 必须从 1 连续；`**Figure N**` / `**图 N**` 与 `**Table N**` / `**表 N**` 各成一列，从 1 连续。两类编号各自按 paper 统计 |
+| `provenance` | sources、papers | 没有 sources 时通过。每个键的 `data`、`script`（字符串，相对项目根）必须存在；每个键都必须在 papers 文本里出现过 |
+| `typography` | papers | 相邻两行都是 `---` 即报错；两个汉字之间有空白即报错；汉字紧邻 ASCII 的 `, ; : ! ?` 即报错。只匹配 ASCII 标点 |
+| `declarations` | declarations、第一篇 paper | 没有 declarations 时通过。给了 `checks` 就必须等于 9；给了 `sections` 就必须等于第一篇 paper 的节数（按分节标记计数） |
+| `empties` | papers | 每个分节标记后的正文 `strip()` 后少于 30 个字符即报错（标题行、表格行也不剔除） |
+
+`numbers` 只认三位小数；`parity` 认任意位数的小数。
+
+## 加一条检查
+
+1. 在 `src/auditpipe/checks.py` 写一个函数：
 
    ```python
    def check_myrule(cfg: Config) -> list[Finding]:
        out = []
        for paper in cfg.papers:
+           if not paper.exists():
+               continue
            for i, line in enumerate(read(paper).splitlines(), 1):
                if "FORBIDDEN" in line:
                    out.append(Finding("myrule", "forbidden token", f"{paper.name}:{i}"))
        return out
    ```
 
-2. 把它加进 `CHECKS` 列表（放在想运行的顺序位置）；
-3. 在 `src/auditpipe/drill.py` 加一个对应的破坏动作并把期望的检查名写进 `DRILLS`；同时把 `declarations.json` 的 `checks` 改大 1。
+2. 把它加进 `CHECKS` 列表（位置决定 `auditpipe check` 的输出顺序）；
+3. 在 `src/auditpipe/drill.py` 的 `DRILLS` 里加一个破坏动作与期望的检查名（破坏动作按 `examples/mini_vault` 的布局写死路径）；同时把该示例的 `declarations.json` 中 `checks` 加 1；
+4. 更新 `README.md`、`docs/report.md` 的检查表。
 
-> 如果不做第 3 步，至少要在 PR 描述里说明"该检查靠什么触发"——没有反例的检查不值得信任。
+## 领域检查
 
-## 四、一个"领域检查"的配方（不进核心）
-
-"每个数字都从逐样本重算"这类检查需要领域代码，核心只提供插槽。做法：
+需要逐样本重算的规则（例如「表 1 的每个格都从逐样本数据重算」）属于领域代码。核心不提供配置开关；把这些函数放在你自己的代码里，照上面的签名写，并用 `check_map()` 取核心检查或把自己的函数注册进 `CHECKS`：
 
 ```python
-# checks/claim_chain.py（你自己的项目里，不是本仓库）
-import pandas as pd
+# 你的项目里，不是本仓库
+from auditpipe.checks import Finding
 
 def check_claim_chain(cfg):
     out = []
-    table = pd.read_csv(cfg.root / "data/table1.csv")
-    for _, row in table.iterrows():
-        recomputed = compute_from_per_item(row)
-        if abs(recomputed - row["value"]) > 1e-9:
-            out.append(Finding("claim_chain", f"table1[{row.name}] != per-item", "table1.csv"))
+    for row in read_table(cfg.root / "data/table1.csv"):
+        if abs(recompute(row) - row["value"]) > 1e-9:
+            out.append(Finding("claim_chain", f"row {row['id']} does not recompute", "table1.csv"))
     return out
 ```
 
-在 `audit.toml` 的 `[checks] enabled` 里可以把核心检查关掉一部分，也可以按需注册自己的函数（见 `checks.check_map()`）。
+返回同样的 `Finding` 结构即可接入报告（`findings` 里会带 `check` / `message` / `where`）。
 
-## 五、退出码
+## 退出码
 
-| 命令 | 0 | 非 0 |
+| 命令 | 0 | 1 |
 |---|---|---|
-| `check` | 全部检查 PASS | 有 FAIL |
-| `coldstart` | 构建成功且检查全过 | 构建失败或有 FAIL |
-| `stability` | 三次哈希一致且每次全过 | 不一致或缺构建 |
-| `freshness` | 产物与稳定态记录一致 | 有产物变了或没有记录 |
-| `freeze --verify` | 与冻结记录 0 处不一致 | 有变化 |
-| `drill` | 全部 9 个演练都被抓到 | 有检查没响 |
+| `check` | 九条全部 PASS | 任一检查 FAIL |
+| `coldstart` | 构建成功且检查全过 | 构建失败或有检查 FAIL |
+| `stability` | 三次哈希一致且每次干净 | 哈希不一致或有一次不干净 |
+| `freshness` | 产物与稳定态记录一致 | 有产物变了，或没有记录 |
+| `freeze` | 写入了冻结记录 | —（始终 0） |
+| `freeze --verify` | 与冻结记录一致 | 有变化，或没有记录 |
+| `report` | `verdict == pass` | `verdict == fail`（三份文件仍会写出） |
+| `drill` | 9 / 9 都被抓到 | 有检查没响 |
+
+命令行用法错误由 argparse 返回 2。`--version` 输出 `luban-master 0.1.0`。

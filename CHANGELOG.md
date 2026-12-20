@@ -7,6 +7,7 @@
 - HTML passport restyled in a Chinese classical look (rice paper, cinnabar seal, vertical title strip, corner ornaments); a failing check tile now lists its findings (message and `where`) in place; palette vars for the sidebar host theme were updated to match.
 - HTML passport: trimmed explanatory copy — per-check rule sentences, redundant count/ident/brand labels, command comments, the duplicate stability/freeze badges, and the long footer are gone; the summary and limits are shorter.
 - README: added the Audit Passport preview image (`docs/preview.png`).
+- Documentation: rewrote README and `docs/*.md` for clarity (task-oriented README; accurate reference in `checks.md`; corrected rules for `empties` / `provenance` / `declarations`, exit codes, and plugin install notes).
 - `report`: artifacts or papers referenced by absolute path outside the project root no longer fail path computation.
 
 ## v0.1.0 — 2026-12-20
